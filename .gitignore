@@ -1,0 +1,10 @@
+# macOS build output
+build/
+
+# OS & editor files
+.DS_Store
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]

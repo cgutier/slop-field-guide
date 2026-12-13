@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A visual field guide and agent-ready lexicon of 46 patterns that make AI-generated interfaces, copy, writing, and slides read as slop.">
+<title>Slop Field Guide</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%2316171a'/%3E%3Crect x='14' y='18' width='30' height='3.5' rx='1.75' fill='%23fff' fill-opacity='.22'/%3E%3Crect x='14' y='24' width='24' height='3.5' rx='1.75' fill='%23fff' fill-opacity='.22'/%3E%3Crect x='14' y='31' width='16' height='6' rx='3' fill='%23f2f2f0'/%3E%3Cellipse cx='22' cy='34' rx='12.5' ry='7.5' transform='rotate(-5 22 34)' fill='none' stroke='%23f21c1c' stroke-width='2.6'/%3E%3Crect x='14' y='42' width='34' height='3.5' rx='1.75' fill='%23fff' fill-opacity='.22'/%3E%3C/svg%3E">
+<script>
+  // Apply the saved theme before first paint.
+  try { const t = JSON.parse(localStorage.getItem('slop-field-guide.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand">
+      <h1>Slop Field Guide</h1>
+      <p class="brand-sub"><span id="total-count">0</span> patterns to catch and fix</p>
+    </div>
+
+    <label class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+      <input id="q" type="search" placeholder="Search patterns" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </label>
+
+    <div class="side-block">
+      <h2 class="side-h">Working on</h2>
+      <div id="media" class="list" role="radiogroup" aria-label="Filter by medium"></div>
+    </div>
+
+    <div class="side-block grow">
+      <h2 class="side-h">Groups</h2>
+      <nav id="nav" class="list"></nav>
+    </div>
+
+    <div class="side-block view">
+      <button id="tell-toggle" class="switch-row" role="switch" aria-checked="false">
+        <span>Show the tell</span>
+        <span class="switch-key"><kbd>T</kbd><span class="switch" aria-hidden="true"></span></span>
+      </button>
+      <div class="size-row">
+        <span>Card size</span>
+        <div id="size" class="seg" role="radiogroup" aria-label="Card size">
+          <button data-size="s" role="radio">S</button><button data-size="m" role="radio">M</button><button data-size="l" role="radio">L</button>
+        </div>
+      </div>
+      <div class="size-row">
+        <span>Theme</span>
+        <div id="theme" class="seg" role="radiogroup" aria-label="Theme">
+          <button data-theme="auto" role="radio" title="Match system" aria-label="Match system"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path class="fill" d="M8 2.4a5.6 5.6 0 0 1 0 11.2z"/></svg></button><button data-theme="light" role="radio" title="Light" aria-label="Light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M3.5 12.5l1.1-1.1M11.4 4.6l1.1-1.1"/></svg></button><button data-theme="dark" role="radio" title="Dark" aria-label="Dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" class="main"></main>
+</div>
+
+<div id="tray" class="tray" hidden>
+  <div class="tray-info">
+    <strong id="tray-count">0</strong>
+    <span id="tray-names" class="tray-names"></span>
+  </div>
+  <div class="tray-actions">
+    <button id="tray-clear" class="btn ghost">Clear</button>
+    <button id="tray-copy" class="btn primary">Copy fix brief</button>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-scrim" data-close></div>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="d-name" tabindex="-1">
+    <div class="viewer">
+      <div class="viewer-bar">
+        <button id="d-tell" class="switch-row compact" role="switch" aria-checked="false">
+          <span>Show the tell</span><span class="switch-key"><kbd>T</kbd><span class="switch" aria-hidden="true"></span></span>
+        </button>
+      </div>
+      <div id="d-stage" class="viewer-stage">
+        <div id="d-frame" class="frame"></div>
+      </div>
+      <p id="d-caption" class="viewer-caption">Hover the illustration, press T, or toggle Show the tell above.</p>
+    </div>
+
+    <div class="sheet-body">
+      <header class="sheet-head">
+        <div>
+          <p id="d-group" class="d-group"></p>
+          <h2 id="d-name"></h2>
+        </div>
+        <div class="sheet-nav">
+          <button class="icon-btn" id="d-prev" title="Previous (←)" aria-label="Previous pattern"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+          <button class="icon-btn" id="d-next" title="Next (→)" aria-label="Next pattern"><svg viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+          <button class="icon-btn" data-close title="Close (Esc)" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+        </div>
+      </header>
+
+      <p id="d-tell-text" class="lede"></p>
+
+      <div class="sheet-actions">
+        <button id="d-spot" class="btn spot-btn"></button>
+        <button id="d-copy" class="btn ghost" title="Copy a fix note for your agent (C)">Copy for agent</button>
+      </div>
+
+      <dl class="facts">
+        <div><dt>How to spot it</dt><dd id="d-spot-text"></dd></div>
+        <div><dt>Why it reads as slop</dt><dd id="d-why"></dd></div>
+        <div class="instead"><dt>Do this instead</dt><dd id="d-instead"></dd></div>
+      </dl>
+
+      <section id="d-related-wrap" class="related">
+        <h3>Often shows up with</h3>
+        <div id="d-related" class="related-list"></div>
+      </section>
+
+      <p id="d-source" class="source"></p>
+    </div>
+  </article>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="specimens/_base.js"></script>
+<script src="specimens/type.js"></script>
+<script src="specimens/ornaments.js"></script>
+<script src="specimens/structure.js"></script>
+<script src="specimens/surface.js"></script>
+<script src="specimens/motion.js"></script>
+<script src="specimens/voice.js"></script>
+<script src="specimens/copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

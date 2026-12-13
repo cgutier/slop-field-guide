@@ -1,0 +1,1069 @@
+{
+  "name": "Slop Field Guide",
+  "groups": [
+    {
+      "id": "type",
+      "name": "Type",
+      "blurb": "Typefaces, case, tracking and slant picked on autopilot.",
+      "items": [
+        "instrument-serif",
+        "inter-by-default",
+        "excessive-italics",
+        "negative-kerning",
+        "excessive-mono-fonts",
+        "all-caps-subtitles"
+      ]
+    },
+    {
+      "id": "ornaments",
+      "name": "Labels & ornaments",
+      "blurb": "The small decorative furniture sprinkled around headlines, buttons and status lines.",
+      "items": [
+        "eyebrows",
+        "announcement-pill",
+        "tags-pills",
+        "section-numbering",
+        "code-breadcrumbs",
+        "interpuncts",
+        "arrows-on-every-button",
+        "sparkle-icons",
+        "emoji-bullets",
+        "pulsing-green-dots"
+      ]
+    },
+    {
+      "id": "structure",
+      "name": "Boxes, lines & density",
+      "blurb": "How content gets fenced in, carded up, ruled off or crammed.",
+      "items": [
+        "three-icon-cards-in-a-row",
+        "containers-with-borders",
+        "overusing-dividers",
+        "colored-left-borders",
+        "fingernail-cards",
+        "squircles",
+        "over-the-top-detailed-ui",
+        "overly-detailed-diagrams"
+      ]
+    },
+    {
+      "id": "surface",
+      "name": "Color, light & texture",
+      "blurb": "Backgrounds, glows, washes and surface effects standing in for a point of view.",
+      "items": [
+        "gradient-backgrounds",
+        "cream-backgrounds",
+        "light-with-no-source",
+        "glassmorphism-blur",
+        "color-shades-opacities",
+        "dithering",
+        "ascii-images"
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "blurb": "Animation that moves because it can, not because it explains anything.",
+      "items": [
+        "fade-up-on-scroll",
+        "scroll-parallax-for-its-own-sake",
+        "animated-gradient-borders"
+      ]
+    },
+    {
+      "id": "voice",
+      "name": "Voice & claims",
+      "blurb": "Marketing tone, stock words, inflated formulas and numbers nobody measured.",
+      "items": [
+        "hype-verb-copy",
+        "not-just-x-it-s-y",
+        "the-word-real",
+        "the-word-quiet",
+        "made-up-stats",
+        "verbose-redundant-text",
+        "slogan-stuffed-login-screens"
+      ]
+    },
+    {
+      "id": "microcopy",
+      "name": "Interface copy",
+      "blurb": "Labels and helper text that talk about the system, the brief or themselves instead of the person using it.",
+      "items": [
+        "context-leakage",
+        "database-speak-labels",
+        "hint-that-repeats-the-button",
+        "instruction-as-disabled-button-label",
+        "periods-in-titles"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "tags-pills",
+      "name": "Tags & pills",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "UI copy"
+      ],
+      "tell": "Rows of small rounded-rectangle chips used as a default way to label services, capabilities, or categories — often in uppercase, outlined, and lined up under a blurb like a tag cloud.",
+      "spot": "Look for lozenge-shaped outline buttons under body copy (NAMING, LOGO & SYSTEM, GUIDELINES; UX & STRUCTURE, VISUAL DESIGN, PROTOTYPING). They usually share identical radius, hairline borders, tight letter-spacing, and little hierarchical difference from one another. If every section of a marketing page grows a chip row, this is the tell.",
+      "why": "Models treat pills as a cheap, recognizable 'designed' component: they show up constantly in SaaS and agency training data, so the model sprinkles tags whenever it needs to look organized without inventing a real information architecture.",
+      "instead": "Name the actual offerings in plain text, a short list, or navigation that a person would use. If you keep chips, make them functional (filters, states) and few — not a decorative taxonomy under every paragraph.",
+      "related": [
+        "eyebrows",
+        "all-caps-subtitles",
+        "section-numbering",
+        "announcement-pill",
+        "squircles",
+        "fingernail-cards"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "overusing-dividers",
+      "name": "Overusing dividers",
+      "group": "structure",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Hairline rules above and below every row or block until the page is a stack of shelves rather than a list.",
+      "spot": "A project list (Tidepool, Ferry, Lumen Health under “Things I've shaped”) with a full-width horizontal line separating each item, plus extra rules at the ends — four lines for three rows. If removing the lines would not hurt scannability, they are decoration.",
+      "why": "Dividers are an easy 'structure' token. Models add rules whenever items sit near each other, cargo-culting table and settings-panel chrome onto editorial lists.",
+      "instead": "Separate with spacing, type hierarchy, or a single grouping device. Use rules when a break is semantically real — not as a default between every row.",
+      "related": [
+        "containers-with-borders",
+        "section-numbering",
+        "over-the-top-detailed-ui",
+        "colored-left-borders"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "instrument-serif",
+      "name": "Instrument Serif",
+      "group": "type",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Headlines set in Instrument Serif (or a near-identical high-contrast contemporary serif) as the default 'tasteful' AI typeface — often paired with one italicized brand word.",
+      "spot": "Large, sharp serif headings with thin hairlines and thick stems, typically on a near-white field: “Be in the meeting. Quill takes the notes.” The italicized product name (Quill) in a second color is a frequent companion. If you can name the font from across the room as Instrument Serif, you are looking at the prior.",
+      "why": "Instrument Serif became a default model type choice for 'premium editorial SaaS' in the mid-2020s. Using it without deciding on type is template residue: the page inherits a trendy font instead of a type system that belongs to the product.",
+      "instead": "Pick a typeface because it fits the product, then use it consistently. If a contemporary serif is right, commit to a full pairing and sizes — not one fashionable face dropped onto every hero.",
+      "related": [
+        "excessive-italics",
+        "periods-in-titles",
+        "eyebrows",
+        "cream-backgrounds",
+        "the-word-real",
+        "inter-by-default"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "excessive-italics",
+      "name": "Excessive italics",
+      "group": "type",
+      "media": [
+        "Web design",
+        "Text",
+        "UI copy"
+      ],
+      "tell": "A headline that swaps one or two words into a dramatically sloped italic or script-like italic so the line feels 'editorial' — contrast for its own sake.",
+      "spot": "A serif headline like “Small studio. Wide-open thinking.” where Wide-open suddenly becomes a display italic, often underlined or in a second color. The italic word is rarely a citation or title; it is the emotional word (open, everyday, shaped, move).",
+      "why": "This is a cargo-cult magazine move. Models have seen countless 'one italicized word = taste' heroes, so they reach for it as a personality shortcut instead of writing a sentence that already has emphasis.",
+      "instead": "Set the headline in one coherent voice. Emphasize with wording, weight, or a single intentional contrast — not a costume change mid-phrase on the sentimental word.",
+      "related": [
+        "instrument-serif",
+        "all-caps-subtitles",
+        "periods-in-titles",
+        "cream-backgrounds",
+        "the-word-quiet",
+        "the-word-real",
+        "negative-kerning"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "over-the-top-detailed-ui",
+      "name": "Over-the-top detailed UI",
+      "group": "structure",
+      "media": [
+        "Web design"
+      ],
+      "tell": "A dashboard packed with every chart, KPI, sidebar item, and status chip the model can imagine — density as a stand-in for 'real product.'",
+      "spot": "A dark-mode console (such as a crypto or fintech dashboard) with a left nav, four KPI cards, a large area chart, a donut breakdown, wallet rows, live badges, and search all visible at once. Nothing is secondary; every region competes. If a marketing shot of the product looks busier than the actual daily screen would need to be, this is it.",
+      "why": "Models associate 'serious software' with maximal dashboards from fintech and analytics screenshots. They overfit to that prior and generate interfaces that perform complexity instead of supporting a task.",
+      "instead": "Design around the job to be done: one primary view, a few supporting metrics, progressive disclosure. Detail belongs one click deeper, not all on the hero canvas.",
+      "related": [
+        "overly-detailed-diagrams",
+        "containers-with-borders",
+        "overusing-dividers",
+        "pulsing-green-dots",
+        "three-icon-cards-in-a-row",
+        "made-up-stats"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "negative-kerning",
+      "name": "Negative kerning",
+      "group": "type",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Display type tracked so tightly that letterforms nearly collide, especially in huge all-caps sans lines meant to feel loud and expensive.",
+      "spot": "Oversized condensed tracking on a line like “LET'S MAKE IT” stacked over a contrasting italic “move.” Counters and sidebearings look cramped; letters share edges. Tight tracking on display type is fine in print when optical; here it is uniformly squeezed.",
+      "why": "Ultra-tight tracking is a learned 'impact' setting. Models copy poster-tight headlines from trendy studios without checking whether the letters still read, so the page looks aggressive rather than considered.",
+      "instead": "Track display type by eye until the word is a word again. Tight can work at large sizes; colliding letters and optical holes do not.",
+      "related": [
+        "excessive-italics",
+        "all-caps-subtitles"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "overly-detailed-diagrams",
+      "name": "Overly detailed diagrams",
+      "group": "structure",
+      "media": [
+        "Web design",
+        "Slides/docs"
+      ],
+      "tell": "Architecture diagrams so dense with boxes, dotted pipes, and tiny labels that they read as 'we have a system' rather than explaining one.",
+      "spot": "A control-plane map with many named nodes (Gateway, Orchestrator, Agent Runtime, Memory & State, Policy Engine, Observability) plus side columns of triggers and external tools, all linked by curved dotted arrows. Type is small; every box has a subtitle list. If you cannot retell the story after a glance, the diagram is performing complexity.",
+      "why": "Models have seen countless 'how it works' agency and infra diagrams. They generate impressive-looking graphs because detail photographs as authority, even when a simpler picture would teach more.",
+      "instead": "Draw the few relationships the reader needs. Label at reading size. Split extra subsystems into a later diagram instead of one encyclopedic poster.",
+      "related": [
+        "over-the-top-detailed-ui",
+        "verbose-redundant-text"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "color-shades-opacities",
+      "name": "Color shades & opacities",
+      "group": "surface",
+      "media": [
+        "Web design",
+        "Text"
+      ],
+      "tell": "Hierarchy made by fading, tinting, or highlighting consecutive sentences instead of by structure — multiple gray levels and translucent color washes in one paragraph.",
+      "spot": "A passage where the first sentence is full-strength, the next is washed-out gray (sometimes in a translucent highlight box, e.g. “We can measure what they do, but rarely why.”), and the rest returns to black. Watch for body copy that uses opacity the way a design tool uses layers.",
+      "why": "When a model is unsure how to emphasize, it reaches for color and alpha. That produces a 'designed' paragraph that is harder to read and implies importance without actually ranking information.",
+      "instead": "Keep running text at one readable color. Emphasize with a heading, a short pull quote, or weight — not a second and third opacity inside the same block.",
+      "related": [
+        "eyebrows",
+        "verbose-redundant-text",
+        "gradient-backgrounds"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "containers-with-borders",
+      "name": "Containers with borders",
+      "group": "structure",
+      "media": [
+        "Web design"
+      ],
+      "tell": "A grid of feature cards where every cell is drawn with a thin 1px border and a tight gutter, so the layout is a tray of boxes rather than content with room.",
+      "spot": "A 2×2 set of cards (Durable execution, Sandboxed tools, Full-fidelity tracing, Evals in CI) outlined in hairline strokes, often with extra arrows in critiques pointing at the borders and gaps. Nested rounded rectangles around icons plus an outer rounded frame is a common stack.",
+      "why": "Bordered cards are the model's default grouping primitive — leftover from component libraries and 'feature section' templates. Borders appear because the model needs to show modules, not because the content needs a fence.",
+      "instead": "Group with background, spacing, or one shared surface. Borders earn their keep for true interactive targets or editable regions, not every feature blurb.",
+      "related": [
+        "overusing-dividers",
+        "squircles",
+        "over-the-top-detailed-ui",
+        "three-icon-cards-in-a-row",
+        "colored-left-borders",
+        "fingernail-cards"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "verbose-redundant-text",
+      "name": "Verbose, redundant text",
+      "group": "voice",
+      "media": [
+        "Web design",
+        "Text",
+        "UI copy"
+      ],
+      "tell": "Long founder-story or explainer walls on a marketing surface — multiple dense paragraphs that restate anecdotes where a short reason would do.",
+      "spot": "A dark 'Why we're building…' card with several packed paragraphs (freelance taxes, QuickBooks, a $300/month bookkeeper, then an LLM leap) plus founder avatars. Look for stacked origin-story beats, parenthetical asides, and claims that repeat the headline in prose.",
+      "why": "Language models default to complete essays. Combined with startup-landing-page priors, that becomes a mission monologue: more sentences, more pathos, less decision-useful copy.",
+      "instead": "Say the reason in a few concrete lines. Save the memoir for a blog post or about page that someone chose to read.",
+      "related": [
+        "overly-detailed-diagrams",
+        "periods-in-titles",
+        "color-shades-opacities",
+        "hint-that-repeats-the-button",
+        "hype-verb-copy"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "code-breadcrumbs",
+      "name": "Code breadcrumbs",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "Code",
+        "UI copy"
+      ],
+      "tell": "Decorative code syntax used as a section kicker — especially a // comment sitting above a headline as if the page were a source file.",
+      "spot": "Small monospace // data products (often in a mint or accent color) immediately above a large marketing line such as “Every sensor you need, one schema.” Variants include src/, file paths, or # headings used as eyebrows. The code is not runnable context; it is garnish.",
+      "why": "Developer-tool marketing trained the model to signal 'built for engineers' with comment-syntax chrome. It is a costume: the comment does not navigate or document, it just cosplays a codebase.",
+      "instead": "If the audience is technical, use real artifacts (a short snippet, a schema, an API name) that mean something. Otherwise write a normal section label in the page's type system.",
+      "related": [
+        "excessive-mono-fonts",
+        "eyebrows",
+        "ascii-images"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "squircles",
+      "name": "Squircles",
+      "group": "structure",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Tiles and icon wells with squircle corners — the continuous superellipse curve between a square and a circle — used as the default friendly-app shape.",
+      "spot": "An onboarding grid (“What do you want to build?” / habit tiles like Drink water, Meditate, Read) where each card and icon plate uses the same super-rounded rectangle, often with a tinted fill and a circular checkbox. Corners look smoother than a standard CSS radius; the whole UI feels iOS-settings-adjacent.",
+      "why": "Squircles are the mobile-OS 'premium control' shape. Generators copy that corner language onto web onboarding and feature grids because it photographs as polished, even when the product is not a consumer OS.",
+      "instead": "Choose a corner radius that matches the brand and keep it consistent. Not every tile needs the iOS superellipse; sometimes a sharper rect or no container at all is clearer.",
+      "related": [
+        "containers-with-borders",
+        "tags-pills",
+        "three-icon-cards-in-a-row"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "eyebrows",
+      "name": "Eyebrows",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "UI copy"
+      ],
+      "tell": "A tiny, widely tracked, often all-caps label parked above a hero headline — the design-system name for that small preceding line.",
+      "spot": "Above “Understanding the systems we build.” sits “INTERPRETABILITY RESEARCH LAB” in small caps with letter-spacing and sometimes a leading em dash. Same pattern: OVERLINE + giant headline. If every hero has a whisper label (SELECTED WORK, HOW I WORK, THE PLATFORM), you are seeing eyebrows as a reflex.",
+      "why": "Eyebrows are a reliable 'this is a designed section' token in web templates. Models insert them to add hierarchy they have not actually earned.",
+      "instead": "Use a small label when it orients (a category, a date, a product line). Drop it when it only restates the headline or fills space above type.",
+      "related": [
+        "all-caps-subtitles",
+        "code-breadcrumbs",
+        "tags-pills",
+        "interpuncts",
+        "announcement-pill",
+        "instrument-serif",
+        "color-shades-opacities",
+        "section-numbering"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "ascii-images",
+      "name": "ASCII images",
+      "group": "surface",
+      "media": [
+        "Web design",
+        "Image",
+        "Code"
+      ],
+      "tell": "Pictures built from monospaced characters — globes, logos, portraits — used as atmospheric 'hacker' illustration.",
+      "spot": "A dark monitor-like frame whose 'image' is a world map or globe made of # % @ + glyphs in green or cyan, complete with fake HUD labels (LIVE VIEW, LAT/LON). If a hero illustration is typed rather than drawn, and the characters do not encode real data, this is the tell.",
+      "why": "ASCII art is a strong developer-aesthetic prior. Models paste it to signal technical seriousness or terminal romance, the same way they paste // comments.",
+      "instead": "Reserve ASCII for cases where the medium is the point (a terminal product that actually renders it, a docs easter egg). For a map or product shot, use a real graphic that can be read at a glance.",
+      "related": [
+        "dithering",
+        "excessive-mono-fonts",
+        "code-breadcrumbs"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "dithering",
+      "name": "Dithering",
+      "group": "surface",
+      "media": [
+        "Web design",
+        "Image"
+      ],
+      "tell": "Halftone or dithered dot fields used as a default 'artisanal digital' texture — globes, gradients, and product shots broken into speckled pixels.",
+      "spot": "A marketing panel featuring a sphere or graphic rendered as a regular pattern of dots instead of smooth shading. Also: noisy Bayer-style fades behind type, posterized photo treatments on otherwise generic SaaS pages.",
+      "why": "Dithering reads as craft and retro-computing, so models apply it as surface style — a texture prior — whether or not the product has anything to do with print, print-screening, or constrained palettes.",
+      "instead": "Use dither or halftone when it is part of the product story or a deliberate print reference. Otherwise shade and photograph plainly; texture should not be the personality.",
+      "related": [
+        "ascii-images",
+        "gradient-backgrounds",
+        "light-with-no-source"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "section-numbering",
+      "name": "Section numbering",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "Slides/docs"
+      ],
+      "tell": "Stylized numerals — 01, 02 or i, ii, iii, iv — used as ornamental section markers whether or not the reader needs to count.",
+      "spot": "A 'Four quiet rules' row of columns, each topped with a boxed roman numeral (i. ii. iii. iv.) in an accent color, then a title and blurb. Also watch for zero-padded 01 / 02 / 03 headlines. The numbers rarely support a sequence the user must follow; they brand the grid as a 'framework.'",
+      "why": "Numbered pillars are a slide- and agency-site staple in training data. Models add them to make three or four equal cards feel like a methodology.",
+      "instead": "Number steps when order matters (a procedure, a wizard). For a set of principles, let the titles carry the meaning and skip the decorative index.",
+      "related": [
+        "eyebrows",
+        "overusing-dividers",
+        "periods-in-titles",
+        "fade-up-on-scroll",
+        "tags-pills"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "excessive-mono-fonts",
+      "name": "Excessive mono fonts",
+      "group": "type",
+      "media": [
+        "Web design",
+        "UI copy",
+        "Code"
+      ],
+      "tell": "Marketing UI that leans on monospace and terminal chrome far beyond actual code — install lines, version pills, and code-rain backgrounds as the page's personality.",
+      "spot": "A product hero (“An engineer that lives in your terminal”) dressed with a version badge, a $ curl … | sh install bar, tabby package names, and a faint code waterfall. Even when the headline itself is a sans, monospaced UI is doing the mood-setting.",
+      "why": "For anything developer-adjacent, models reach for mono type and shell props. That prior turns every tooling landing page into the same terminal cosplay.",
+      "instead": "Use monospace for code, tokens, and input that is actually typed. Let the rest of the page speak in the product's brand type so the code, when it appears, has contrast and meaning.",
+      "related": [
+        "code-breadcrumbs",
+        "ascii-images",
+        "pulsing-green-dots",
+        "announcement-pill",
+        "made-up-stats"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "periods-in-titles",
+      "name": "Periods in titles",
+      "group": "microcopy",
+      "media": [
+        "Web design",
+        "UI copy",
+        "Text"
+      ],
+      "tell": "UI titles and card headlines written as punctuated sentences, each ending with a period — or two short sentences both period-stopped — where a label would normally go.",
+      "spot": "Feature headings like “Plans first. Acts second.”, “Diff-first, always.”, and “Any model. Even offline.” with callouts on the full stops. Also heroes that end “thinking.” / “notes.” / “everyday.” The period is doing gravitas.",
+      "why": "Models like complete sentences, and a period makes a fragment feel like an aphorism. That voice has become a landing-page tick: every tile a miniature manifesto.",
+      "instead": "Title a section with a name or an imperative that does not need a full stop. Save periods for body sentences. If a line is truly a sentence, one is enough — not a pair of punchy clauses each wearing a period.",
+      "related": [
+        "excessive-italics",
+        "verbose-redundant-text",
+        "section-numbering",
+        "the-word-quiet",
+        "the-word-real",
+        "not-just-x-it-s-y",
+        "slogan-stuffed-login-screens",
+        "instrument-serif",
+        "all-caps-subtitles",
+        "hype-verb-copy"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "all-caps-subtitles",
+      "name": "ALL CAPS subtitles",
+      "group": "type",
+      "media": [
+        "Web design",
+        "UI copy",
+        "Text"
+      ],
+      "tell": "Small uppercase subtitles or eyebrows set entirely in caps — widely spaced, often with a bullet — above an otherwise mixed-case display headline.",
+      "spot": "A cream hero: “SPECIALTY COFFEE. EVERYDAY MAGIC.” in tiny tracked caps above “A better kind of everyday.” The caps line functions as a subtitle and as another eyebrow. Watch for ALL CAPS category lines on lifestyle, studio, and CPG-style pages.",
+      "why": "All-caps small type is a fashion-editorial default in training data. Models use it to fake luxury voice, which flattens tone and makes every brand sound like a perfume campaign.",
+      "instead": "Write the supporting line in sentence case unless the system truly needs a utility label. Luxury is more convincing in word choice than in caps lock.",
+      "related": [
+        "eyebrows",
+        "excessive-italics",
+        "periods-in-titles",
+        "tags-pills",
+        "negative-kerning",
+        "interpuncts"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "gradient-backgrounds",
+      "name": "Gradient backgrounds",
+      "group": "surface",
+      "media": [
+        "Web design"
+      ],
+      "tell": "A smooth blue-to-purple (or similarly saturated mesh) wash behind a generic CTA card — the default 'modern SaaS' sky.",
+      "spot": "A wide rounded banner, “Build your first form in minutes,” on a vivid indigo-to-violet gradient with white type and two pills (Get started free / Book a demo). No product photography; the gradient is the entire scene. Sibling variants: mesh blobs, aurora washes, purple glow behind a dashboard screenshot.",
+      "why": "Indigo–purple gradients are one of the strongest visual priors in AI web design. They read as 'polished' in generated UI because so many templates and model samples use that palette, not because the product asked for it.",
+      "instead": "Start from the brand's actual color. If you use a gradient, give it a reason (a material, a time of day, a product screenshot's light) and a palette that could not be swapped onto any other startup.",
+      "related": [
+        "dithering",
+        "color-shades-opacities",
+        "light-with-no-source",
+        "cream-backgrounds",
+        "glassmorphism-blur",
+        "animated-gradient-borders"
+      ],
+      "source": "https://youtube.com/shorts/0ykMDuBjiKc",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "three-icon-cards-in-a-row",
+      "name": "Three icon cards in a row",
+      "group": "structure",
+      "media": [
+        "Web design"
+      ],
+      "tell": "A row of three equal feature cards, each with a small icon, a short bold title and a one-to-two-line blurb.",
+      "spot": "Example: three white cards titled \"Declarative\", \"Fast\" and \"Cross-platform\" (\"One versioned file pins every tool, env var and service.\" / \"Content-addressed cache and parallel startup. Warm starts in under a second.\" / \"Native binaries for macOS, Linux and Windows. No daemon required.\"). Count the cards: if it is exactly three, equal width, one-word adjective titles, it is this.",
+      "why": "It is the default answer to \"show the features\". Content gets cut to fit three slots, the titles are adjectives, and nothing is ranked, so the real differentiator reads the same as filler.",
+      "instead": "Lead with the one thing that sets the product apart as a demo or screenshot, then list the rest at different scales. Use a plain list when the items really are equal.",
+      "related": [
+        "containers-with-borders",
+        "squircles",
+        "over-the-top-detailed-ui",
+        "fingernail-cards",
+        "inter-by-default"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "pulsing-green-dots",
+      "name": "Pulsing green dots",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "UI copy"
+      ],
+      "tell": "A small green dot with a pulse ring beside a status line, so the page appears to be live and operational: \"CONSTELLATION 48/48 NOMINAL\".",
+      "spot": "Example: a mono, all-caps status pill with a pulsing green dot reading \"CONSTELLATION 48/48 NOMINAL\" on a dark page. Look for a pulsing dot plus a status or count in a hero, nav or footer with no link to a real status page. The pulse is an animation, so confirm it in a browser, not a screenshot.",
+      "why": "The dot is borrowed from dashboards and status pages. On a marketing page it fakes liveness and credibility, and the numbers behind it are usually decoration.",
+      "instead": "Show a status only when it is real, timestamped and linked to its source. Otherwise leave it out and let the headline lead.",
+      "related": [
+        "made-up-stats",
+        "excessive-mono-fonts",
+        "over-the-top-detailed-ui",
+        "animated-gradient-borders"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "sparkle-icons",
+      "name": "Sparkle icons",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "UI copy"
+      ],
+      "tell": "A sparkle glyph (✦) on buttons and badges as the generic \"magic\" marker, including on buttons that have nothing to do with AI.",
+      "spot": "Example: a purple gradient \"Start for free\" button with a sparkle icon beside a \"Watch interactive demo\" button. Look for sparkles on sign-up, upgrade or plain navigation buttons, not just on a generate or assistant control.",
+      "why": "Sparkles are the shorthand for \"AI feature\". On an ordinary action they carry no meaning, and they dilute the signal on the controls that really are AI.",
+      "instead": "Drop the glyph from ordinary actions. Where a feature is generative, name it plainly and mark it consistently; use an icon that describes the action.",
+      "related": [
+        "arrows-on-every-button",
+        "emoji-bullets"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "interpuncts",
+      "name": "Interpuncts",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "Text",
+        "UI copy"
+      ],
+      "tell": "Middle dots (·) used as separators between short fragments, usually in a small gray line: \"macOS · Linux · Windows · MIT licensed\".",
+      "spot": "Example: the line \"macOS · Linux · Windows · MIT licensed\" under a hero CTA. Look under hero buttons, in footers and in metadata rows for dot-separated fragments where a sentence or comma list would do.",
+      "why": "Dot-separated fragments imitate a spec sheet or credibility strip without making any claim in a sentence. The line fills the space under a button and reads as filler once you see it on every page.",
+      "instead": "Say the one fact that matters in a sentence (\"Runs on macOS, Linux and Windows\") or move compatibility to the install page. If a list of short items is needed, use commas or a real list.",
+      "related": [
+        "all-caps-subtitles",
+        "eyebrows"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "arrows-on-every-button",
+      "name": "Arrows on every button",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "UI copy"
+      ],
+      "tell": "Primary and secondary buttons that each end in a directional glyph, → or ↗, whether or not the click goes anywhere that needs signaling.",
+      "spot": "Example: a dark \"Deploy your first agent ↗\" button next to a light \"Explore the SDK →\" button (one common joke is \"Claude →, GPT ↗\"). Check whether every CTA in a hero carries an arrow, and whether ↗ appears on buttons that stay on the same site.",
+      "why": "The arrow is free decoration that stands in for a clearer verb. When every button has one, it stops saying anything (next step vs. leaves the site) and just reads as a template.",
+      "instead": "Let the label carry the action. Use ↗ only for links that actually leave the site and → only when it signals a real forward step; most buttons need neither.",
+      "related": [
+        "announcement-pill",
+        "sparkle-icons"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "made-up-stats",
+      "name": "Made-up stats",
+      "group": "voice",
+      "media": [
+        "Web design",
+        "Text",
+        "UI copy"
+      ],
+      "tell": "A stat strip of precise-looking numbers nobody measured: \"RUNTIME UPTIME SLA 99.99%\", \"AGENT STEPS / MONTH 12B+\".",
+      "spot": "Example: two mono figures that count up (87.49% and 11B+ early, settling on 99.99% and 12B+), with small tracked captions above. Look for round, huge or too-perfect figures (99.99%, 10B+, 50k teams) with no source, date, footnote or customer behind them, especially on pre-launch products.",
+      "why": "The numbers are generated to look like proof. Fake proof is worse than none: once a reader spots one invented figure, the rest of the page loses credibility.",
+      "instead": "Use real numbers with a source and a period, or swap in qualitative proof (a named customer, a live demo, a changelog). If there is nothing real yet, leave the strip out.",
+      "related": [
+        "pulsing-green-dots",
+        "over-the-top-detailed-ui",
+        "excessive-mono-fonts"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "fade-up-on-scroll",
+      "name": "Fade-up on scroll",
+      "group": "motion",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Every section and card slides up a few pixels while fading in as it enters the viewport, on every block of the page.",
+      "spot": "Example: a cream \"HOW IT WORKS / A better cup, in three unhurried steps.\" page whose 01 and 02 cards rise into place as you scroll. Scroll the page: if each block arrives with the same translate-and-fade, and anchored sections or screenshots show blank space, it is this.",
+      "why": "It is the default motion preset. It delays content the reader came for, makes jump links and screenshots show empty sections, and adds no meaning.",
+      "instead": "Make content visible by default. Animate only to explain a change of state or draw the eye to one thing, and respect reduced-motion settings.",
+      "related": [
+        "section-numbering",
+        "scroll-parallax-for-its-own-sake"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "cream-backgrounds",
+      "name": "Cream backgrounds",
+      "group": "surface",
+      "media": [
+        "Web design"
+      ],
+      "tell": "A warm off-white or cream page ground, often #F4F1EA, paired with near-black serif type and one terracotta or rust accent.",
+      "spot": "Example: a coffee-brand hero on cream (often #F4F1EA) with a dark serif headline \"A better kind of everyday.\" (italic rust \"everyday.\") and a small tracked eyebrow. Check whether the page ground is a warm paper tone regardless of the brand, and whether it arrives bundled with a serif headline and a rust accent.",
+      "why": "Cream plus serif is a default \"warm, editorial, human\" costume. It gets applied to any subject, so it stops expressing the brand and just signals that a model chose the palette.",
+      "instead": "Derive the ground from the brand or product palette, or test plain white and the brand color first. If cream stays, pair it with a type and accent choice that came from the brand, and say why.",
+      "related": [
+        "instrument-serif",
+        "excessive-italics",
+        "gradient-backgrounds",
+        "inter-by-default"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "announcement-pill",
+      "name": "Announcement pill",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "UI copy"
+      ],
+      "tell": "A small pill above the hero headline announcing something \"New\" or a version number, usually ending in an arrow: \"v2.4 parallel sub-agents are here →\".",
+      "spot": "Example: a mono-type pill with an orange \"v2.4\" chip and gray text \"parallel sub-agents are here →\" sitting above a large sans headline. Check whether the pill announces a release that has a changelog behind it, or is just there to sit above the headline.",
+      "why": "It copies the launch-banner pattern from big product sites. On every landing page it claims perpetual newness and adds a second headline competing with the first.",
+      "instead": "Announce a release only when there is one, and link it to the changelog or post. Otherwise remove the pill and let the headline lead.",
+      "related": [
+        "arrows-on-every-button",
+        "eyebrows",
+        "tags-pills",
+        "excessive-mono-fonts"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "the-word-quiet",
+      "name": "The word \"quiet\"",
+      "group": "voice",
+      "media": [
+        "Text",
+        "UI copy"
+      ],
+      "tell": "\"Quiet\" used as a stock adjective for taste and restraint: \"Four quiet rules\".",
+      "spot": "Example: a cream hero in a high-contrast serif reading \"Four quiet rules\" with an italic rust \"rules\". Search the copy for quiet, quietly, quiet confidence, quiet luxury.",
+      "why": "It sounds restrained and premium while saying nothing about the product. It is a verbal tic that stands in for describing what the thing actually does or does not do.",
+      "instead": "Say what the rules are, or describe the quality concretely (no notifications, no setup, no account). If calm is the point, show it in the design instead of naming it.",
+      "related": [
+        "the-word-real",
+        "periods-in-titles",
+        "excessive-italics",
+        "hype-verb-copy",
+        "not-just-x-it-s-y"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "colored-left-borders",
+      "name": "Colored left borders",
+      "group": "structure",
+      "media": [
+        "Web design"
+      ],
+      "tell": "A quote or callout block marked only by a thin colored vertical rule on its left edge.",
+      "spot": "Example: a dark brown card holding an italic serif quote (\"Ember tastes our lots before they're even dried. They know which hillside each one came from.\") with an orange left rule. Look for the same rule on notes, tips and testimonials across a page.",
+      "why": "It is the docs-site blockquote or admonition style applied by default to any emphasis. The accent rule does the job of design decisions about hierarchy and type.",
+      "instead": "Let type scale, spacing and position carry a pull quote. Keep rule-marked callouts for real notes or warnings, and vary the treatment by kind.",
+      "related": [
+        "containers-with-borders",
+        "overusing-dividers"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "light-with-no-source",
+      "name": "Light with no source",
+      "group": "surface",
+      "media": [
+        "Web design",
+        "Image"
+      ],
+      "tell": "A soft, blurry wash of color glowing behind the hero headline, with no object in the scene that could be emitting it.",
+      "spot": "Example: a near-white hero with a mint-green glow behind \"Your books, done. Before you even ask.\", a \"Backed by Y Combinator\" badge above, and placeholder product copy below. Ask what the glow is lighting or coming from. If the answer is nothing, it is atmosphere standing in for composition.",
+      "why": "It is lighting without a lit subject: cheap depth that makes a bare headline feel designed. The same blurred blob shows up on every landing page.",
+      "instead": "Let light belong to something: a product shot with a real shadow, a photo, or a flat color field. If a glow stays, tie it to an element (a button, a device) that would emit it.",
+      "related": [
+        "gradient-backgrounds",
+        "dithering",
+        "glassmorphism-blur",
+        "animated-gradient-borders"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "the-word-real",
+      "name": "The word \"real\"",
+      "group": "voice",
+      "media": [
+        "Text",
+        "UI copy"
+      ],
+      "tell": "\"Real\" used as an intensifier that implies everyone else is fake: \"for people who do the real work\".",
+      "spot": "Example: a cream hero in a high-contrast serif, \"for people who do the real work.\", with an italic rust \"the real work.\". Search the copy for real work, real teams, real results, real-time used as a boast.",
+      "why": "It asserts authenticity instead of showing it, and the real-versus-fake contrast is unearned. Paired with the italic emphasis, the word gets stressed twice.",
+      "instead": "Name the actual work or result (\"for people who ship on Fridays\"). Drop the intensifier and let the specifics carry it.",
+      "related": [
+        "the-word-quiet",
+        "periods-in-titles",
+        "excessive-italics",
+        "instrument-serif",
+        "hype-verb-copy",
+        "not-just-x-it-s-y"
+      ],
+      "source": "https://www.instagram.com/reel/DgF9OjDxYKD/",
+      "source_author": "Charles Liu (@charles.unemployed)"
+    },
+    {
+      "id": "hint-that-repeats-the-button",
+      "name": "Hint that repeats the button",
+      "group": "microcopy",
+      "media": [
+        "UI copy"
+      ],
+      "tell": "Helper text next to a button that restates the button instead of adding information: [Add a reference] followed by \"Add a reference to something whose value you know, then type its value.\"",
+      "spot": "Read the button label, then the sentence beside it. If the sentence is the label with more words, the hint is dead weight. The gist's fix is to rename the control so it explains itself.",
+      "why": "The model pads the screen with explanatory sentences instead of choosing a clear label. The reader gets the same instruction twice and still may not know what a \"reference\" is.",
+      "instead": "Gist rewrite: [Add a known value] and no sentence. Make the label carry the meaning; add help only for what the label cannot say.",
+      "related": [
+        "database-speak-labels",
+        "instruction-as-disabled-button-label",
+        "verbose-redundant-text"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "inter-by-default",
+      "name": "Inter by default",
+      "group": "type",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Inter as the unexamined typeface for every interface, part of the statistical average of generic Tailwind, Dribbble and tutorial pages.",
+      "spot": "Check whether Inter was chosen or just arrived. The gist names \"Inter font\" in one list with purple gradients, rounded cards and 3-column feature grids, as what an unconstrained model converges on. It gives no further tell, so treat Inter as one signal among several and not a verdict.",
+      "why": "Per the gist, unconstrained models converge on the statistical mean of the 2019 to 2024 template web, so the default type is the default for everyone.",
+      "instead": "Choose type from the product's medium and brand. If Inter fits, use it on purpose and set it with care (scale, weight, tracking).",
+      "related": [
+        "instrument-serif",
+        "three-icon-cards-in-a-row",
+        "cream-backgrounds"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "glassmorphism-blur",
+      "name": "Glassmorphism blur",
+      "group": "surface",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Frosted-glass panels, semi-transparent fills with a backdrop blur over a colorful background, used as the default surface and as a glowing backdrop blur.",
+      "spot": "Look for translucent white panels with a thin light border over a gradient. The gist names \"glassmorphism blur filters\" and \"glowing backdrop blur\" in passing, as examples of flourish with no job, and gives no further tell. Reviewer's test: if the panel were opaque, would anything be lost?",
+      "why": "Per the gist, it is the UI version of an unmotivated camera move: a flourish that does not communicate state or guide attention, there because it looks like modern software.",
+      "instead": "Use opaque surfaces with clear contrast. Keep blur for cases where layering carries meaning, such as a modal over content.",
+      "related": [
+        "gradient-backgrounds",
+        "light-with-no-source",
+        "animated-gradient-borders",
+        "scroll-parallax-for-its-own-sake"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "instruction-as-disabled-button-label",
+      "name": "Instruction as disabled button label",
+      "group": "microcopy",
+      "media": [
+        "UI copy"
+      ],
+      "tell": "A disabled button whose label is an instruction to the user rather than the action it performs: [Select items to import].",
+      "spot": "Look for greyed-out buttons that read as imperatives about a precondition (select, enter, choose) instead of naming the action. The gist lists this one case without further detail.",
+      "why": "The button's label states what the user must do before it can work, so the same control means two things at once. It is the model writing a hint into the place where the action name belongs.",
+      "instead": "Keep the label as the action (\"Import\"), disabled until something is selected, and show the count once it is (\"Import 3 items\"). This fix is the reviewer's suggestion; the gist names the smell without a fix.",
+      "related": [
+        "hint-that-repeats-the-button",
+        "database-speak-labels"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "hype-verb-copy",
+      "name": "Hype-verb copy",
+      "group": "voice",
+      "media": [
+        "Text",
+        "UI copy"
+      ],
+      "tell": "Marketing verbs and adjectives as the default voice of the whole interface: Elevate, Supercharge, Unleash, Streamline, Empower, Unlock, Transform; Seamless, Intuitive, cutting-edge. \"Supercharge your team's velocity with next-generation issue tracking.\"",
+      "spot": "Search the copy for the gist's verb list and for greetings like \"Welcome back, Alex! ✨ Ready to unleash today's potential?\". If the sentence still reads the same after you swap the product name, it is this. The gist calls it \"Study-Group Slop\": every screen reads like an insecure startup landing page.",
+      "why": "Per the gist, RLHF annotators reward enthusiastic, polished-sounding prose, and when the model does not know what a screen does it fills the void with vacuous corporate optimism.",
+      "instead": "Write literal, humble copy. Gist rewrites: \"Assign bugs, track progress, and ship updates.\" instead of the supercharge line; \"Projects\" or \"Open Tasks\" instead of the welcome line.",
+      "related": [
+        "context-leakage",
+        "not-just-x-it-s-y",
+        "the-word-quiet",
+        "the-word-real",
+        "periods-in-titles",
+        "emoji-bullets",
+        "slogan-stuffed-login-screens",
+        "verbose-redundant-text"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "fingernail-cards",
+      "name": "Fingernail cards",
+      "group": "structure",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Cards with a curved notch or colored pill tab sticking out of the top edge, like a fingernail, usually holding a one-word label.",
+      "spot": "Look for a small colored tab or half-pill attached to the top edge of each card, often reading ACTIVE, NEW or BETA. The gist names it \"fingernail\" cards and pairs it with card inception: cards nested inside cards inside a repeat(auto-fit, minmax(280px, 1fr)) grid.",
+      "why": "Per the gist, models struggle with whitespace and hierarchy, so they add containers and ornaments instead of using type scale and margins. The tab adds a second label to a card that already has a title.",
+      "instead": "Separate content with spacing, divider rules and type hierarchy. If a card needs a status, put it inside as text, and only for exceptional states.",
+      "related": [
+        "containers-with-borders",
+        "three-icon-cards-in-a-row",
+        "tags-pills"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "not-just-x-it-s-y",
+      "name": "Not just X, it's Y",
+      "group": "voice",
+      "media": [
+        "Text",
+        "UI copy"
+      ],
+      "tell": "An empty syntactic formula that denies a modest label and inflates it into a grand one: \"It's not just a dashboard — it's your command center.\"",
+      "spot": "Search for \"not just\", \"more than a\" and dash-then-reveal sentences. The gist lists this exact line as an \"empty syntactical formula\". Check whether the second half names anything the product actually does.",
+      "why": "The construction claims grandeur without function. It is the cheapest way to make a plain feature sound important, and it signals text written to a template.",
+      "instead": "Say what the thing does in plain nouns and verbs, and let the feature be the claim.",
+      "related": [
+        "hype-verb-copy",
+        "periods-in-titles",
+        "the-word-quiet",
+        "the-word-real"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "database-speak-labels",
+      "name": "Database-speak labels",
+      "group": "microcopy",
+      "media": [
+        "UI copy",
+        "Text"
+      ],
+      "tell": "Labels and status lines that report the server's state or a database field instead of the person's situation: \"Your upload is in the queue.\", \"Not processed yet.\", and a button \"Save 3 contacts as known people\" built from a field named relation: known.",
+      "spot": "Look for strings that mirror enum values, queue states, field or relation names. Ask what the person is trying to do and whether the label says it in their words. The gist lists three cases: queue state, \"not processed yet\", and a database field turned into a button label.",
+      "why": "It is a sibling of context leakage: the model passes implementation vocabulary straight into the interface, so the reader has to translate the system's model back into their own task.",
+      "instead": "Name the action and its outcome in the user's terms (\"Add 3 contacts to your people list\"). Show status the person can act on (\"Importing, 2 of 3 done\"), and give errors a next step.",
+      "related": [
+        "context-leakage",
+        "hint-that-repeats-the-button",
+        "instruction-as-disabled-button-label"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "scroll-parallax-for-its-own-sake",
+      "name": "Scroll parallax for its own sake",
+      "group": "motion",
+      "media": [
+        "Web design"
+      ],
+      "tell": "Layers that move at different speeds as the page scrolls, with no content that the motion follows or explains.",
+      "spot": "Scroll the page and watch whether background layers drift against the headline with no change of state. The gist's phrase is \"scroll parallax for the sake of parallax\" and uses film as the test: a pan should follow something moving through the scene that matters to the story.",
+      "why": "Per the gist, it is the digital equivalent of an unmotivated camera move: motion that only shows the maker can do it. It costs performance and attention and tells the user nothing.",
+      "instead": "Move things only to orient the user or communicate state. Follow something important or do not move.",
+      "related": [
+        "fade-up-on-scroll",
+        "glassmorphism-blur",
+        "animated-gradient-borders"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "animated-gradient-borders",
+      "name": "Animated gradient borders",
+      "group": "motion",
+      "media": [
+        "Web design"
+      ],
+      "tell": "A card or button outlined in a rotating multicolor gradient, often with a glow, applied to a plain pricing or upgrade card.",
+      "spot": "Look for a border that cycles through indigo, pink and amber (or similar) on an ordinary component. The gist lists \"an animated gradient border\" alongside a glowing backdrop blur, a pulsing green dot and a monospace eyebrow as the flourishes models add \"because it looks like modern software\".",
+      "why": "Per the gist, it is an unmotivated flourish: it does not communicate a state change or guide attention to a high-priority action.",
+      "instead": "Ask whether the border marks a state or priority. If not, use a plain border and let the content and a clear button do the work.",
+      "related": [
+        "gradient-backgrounds",
+        "light-with-no-source",
+        "glassmorphism-blur",
+        "scroll-parallax-for-its-own-sake",
+        "pulsing-green-dots"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "context-leakage",
+      "name": "Context leakage",
+      "group": "microcopy",
+      "media": [
+        "Text",
+        "UI copy",
+        "Code",
+        "Web design"
+      ],
+      "tell": "Interface copy (or code and test strings) that narrates how the thing was built or briefed instead of what the user needs: \"Built with Hugo. Written from Neovim.\", \"100% Client-Side WebAssembly Processing\", \"One campus. One app.\", \"Real services, no mocks.\"",
+      "spot": "Read every visible string as the end user. Flag any that name the build tool, an architecture or privacy constraint on an internal utility (\"All files processed locally in your browser for privacy.\"), a slogan lifted from the client brief, or a test description that argues with its own implementation. The gist's example: a developer says \"make this run client-side in the browser\" and the header says \"100% Client-Side WebAssembly Processing\".",
+      "why": "Per the gist, the model cannot separate instructions given to it from what the user needs to read, so prompt and brief text bleeds onto the canvas. The page talks to the developer, not the person using it.",
+      "instead": "Audit each string through the user's eyes and delete anything about stack, architecture or brief unless a decision of theirs depends on it. If a privacy or offline claim really matters, say it once, in plain words, where it matters.",
+      "related": [
+        "database-speak-labels",
+        "hype-verb-copy",
+        "slogan-stuffed-login-screens"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "slogan-stuffed-login-screens",
+      "name": "Slogan-stuffed login screens",
+      "group": "voice",
+      "media": [
+        "UI copy",
+        "Text",
+        "Web design"
+      ],
+      "tell": "A sign-in screen that stacks several slogans around a two-field form: \"YOUR LANGUAGE SPACE — Thoughtful practice. Your pace. Your progress. Sign in to pick up where you left off.\"",
+      "spot": "Count the sentences on the login card besides the field labels. The gist's example has seven slogans on one screen, mixing an eyebrow, three fragments and a return-visit line.",
+      "why": "The model does not know what to say on a screen that only needs two fields, so it fills the space with tagline fragments. The fragments repeat the same promise in different words.",
+      "instead": "Product name, one line if the screen needs it, then the fields and the button.",
+      "related": [
+        "hype-verb-copy",
+        "periods-in-titles",
+        "context-leakage"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    },
+    {
+      "id": "emoji-bullets",
+      "name": "Emoji bullets",
+      "group": "ornaments",
+      "media": [
+        "Web design",
+        "UI copy",
+        "Text"
+      ],
+      "tell": "An emoji prefix on headers, nav links, buttons and bullet points as stand-in iconography: \"🚀 Fast Performance\", \"✨ Smart Workflows\", \"💡 Pro Tip\".",
+      "spot": "Scan headings, nav items and feature lists for a leading emoji. The gist's examples are 🚀, ✨ and 💡, and its checklist adds 🔥 on buttons and headers. If removing the emoji loses nothing, it was decoration.",
+      "why": "Per the gist, LLMs reach for emojis as a zero-dependency shorthand for iconography. They render differently per platform, clash with the type, and add color without clarity.",
+      "instead": "Ban emojis in UI controls and headings. Where an action or nav item needs an icon, use one consistent single-weight set (the gist suggests Lucide, Phosphor or Heroicons) and only when it adds clarity.",
+      "related": [
+        "sparkle-icons",
+        "hype-verb-copy"
+      ],
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source_author": "birep (GitHub @birep)"
+    }
+  ]
+}

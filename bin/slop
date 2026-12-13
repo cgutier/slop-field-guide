@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""slop: the Slop Field Guide for agents and terminals.
+
+  slop list [-g GROUP] [-m MEDIUM]   patterns, one per line (id, name, tell)
+  slop groups                        the groups and what each covers
+  slop show ID|NAME ...              full entry for one or more patterns
+  slop search WORDS...               patterns whose text mentions all the words
+  slop brief ID|NAME ...             a fix brief to hand to an agent
+  slop lexicon [-g GROUP]            the whole lexicon as Markdown
+  slop open [ID|NAME]                open the guide (Mac app or browser) at a pattern
+  slop mcp                           run as an MCP server on stdio
+  slop version                       print version (-v / --version)
+
+Add --json to list, groups, show and search for machine-readable output.
+Data: data/patterns.json next to this script.
+"""
+import argparse
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import webbrowser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+DATA_PATH = os.path.join(ROOT, "data", "patterns.json")
+VERSION = "1.0.0"
+
+
+def load():
+    with open(DATA_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+DATA = load()
+PATTERNS = DATA["patterns"]
+GROUPS = DATA["groups"]
+BY_ID = {p["id"]: p for p in PATTERNS}
+GROUP_BY_ID = {g["id"]: g for g in GROUPS}
+MEDIA = sorted({m for p in PATTERNS for m in p["media"]})
+
+
+# ---------- lookup ----------
+
+def norm(s):
+    return "".join(c for c in s.lower() if c.isalnum())
+
+
+class NotFound(Exception):
+    pass
+
+
+def resolve(key, *, hint="cli"):
+    """Find a pattern by id, name, or an unambiguous fragment of either."""
+    if not isinstance(key, str) or not key.strip():
+        raise NotFound("Pattern id or name cannot be empty.")
+    if key in BY_ID:
+        return BY_ID[key]
+    k = norm(key)
+    exact = [p for p in PATTERNS if norm(p["name"]) == k or norm(p["id"]) == k]
+    if exact:
+        return exact[0]
+    partial = [p for p in PATTERNS if k and (k in norm(p["name"]) or k in norm(p["id"]))]
+    if len(partial) == 1:
+        return partial[0]
+    if partial:
+        raise NotFound(f'"{key}" matches several patterns: ' + ", ".join(p["id"] for p in partial))
+    if hint == "mcp":
+        raise NotFound(f'No pattern matches "{key}". Use search_slop_patterns to find valid pattern ids.')
+    raise NotFound(f'No pattern matches "{key}". Try: slop search {key}')
+
+
+def resolve_many(keys, *, hint="cli"):
+    """Resolve one or more pattern keys, preserving order and deduplicating by id."""
+    if isinstance(keys, str):
+        keys = [keys] if keys.strip() else []
+    if not isinstance(keys, (list, tuple)) or not keys:
+        raise NotFound("Provide at least one pattern id or name.")
+    seen = set()
+    out = []
+    for k in keys:
+        p = resolve(k, hint=hint)
+        if p["id"] not in seen:
+            seen.add(p["id"])
+            out.append(p)
+    return out
+
+
+def resolve_group(key):
+    if not key:
+        return None
+    k = norm(key)
+    exact = [g for g in GROUPS if norm(g["id"]) == k or norm(g["name"]) == k]
+    if exact:
+        return exact[0]
+    partial = [g for g in GROUPS if k and (k in norm(g["id"]) or k in norm(g["name"]))]
+    if len(partial) == 1:
+        return partial[0]
+    if partial:
+        raise NotFound(f'"{key}" matches several groups: ' + ", ".join(g["id"] for g in partial))
+    raise NotFound(f'No group matches "{key}". Groups: ' + ", ".join(g["id"] for g in GROUPS))
+
+
+def resolve_medium(key):
+    if not key:
+        return None
+    k = norm(key)
+    aliases = {"web": "Web design", "copy": "UI copy", "writing": "Text", "slides": "Slides/docs", "docs": "Slides/docs", "imagery": "Image", "images": "Image"}
+    if k in aliases:
+        return aliases[k]
+    exact = [m for m in MEDIA if norm(m) == k]
+    if exact:
+        return exact[0]
+    partial = [m for m in MEDIA if k and k in norm(m)]
+    if len(partial) == 1:
+        return partial[0]
+    if partial:
+        raise NotFound(f'"{key}" matches several media: ' + ", ".join(partial))
+    raise NotFound(f'No medium matches "{key}". Media: ' + ", ".join(MEDIA))
+
+
+def select(group=None, medium=None, query=None):
+    g = resolve_group(group)
+    m = resolve_medium(medium)
+    words = (query or "").lower().split()
+    order = [pid for grp in GROUPS for pid in grp["items"]]
+    order += [p["id"] for p in PATTERNS if p["id"] not in order]
+    out = []
+    for pid in order:
+        p = BY_ID.get(pid)
+        if not p or (g and p["group"] != g["id"]) or (m and m not in p["media"]):
+            continue
+        hay = " ".join([p["name"], p["tell"], p["spot"], p["why"], p["instead"], GROUP_BY_ID.get(p["group"], {}).get("name", "")]).lower()
+        if all(w in hay for w in words):
+            out.append(p)
+    return out
+
+
+# ---------- formatting ----------
+
+def summary(p):
+    return {"id": p["id"], "name": p["name"], "group": p["group"], "media": p["media"], "tell": p["tell"]}
+
+
+def entry_md(p):
+    g = GROUP_BY_ID.get(p["group"], {})
+    rel = ", ".join(f"{BY_ID[r]['name']} (`{r}`)" for r in p["related"] if r in BY_ID)
+    lines = [
+        f"## {p['name']}",
+        f"`{p['id']}` | {g.get('name', 'Ungrouped')} | {', '.join(p['media'])}",
+        "",
+        f"**The tell:** {p['tell']}",
+        "",
+        f"**How to spot it:** {p['spot']}",
+        "",
+        f"**Why it reads as slop:** {p['why']}",
+        "",
+        f"**Instead:** {p['instead']}",
+    ]
+    if rel:
+        lines += ["", f"**Often shows up with:** {rel}"]
+    src = ", ".join(x for x in [p.get("source_author"), p.get("source")] if x)
+    if src:
+        lines += ["", f"Source: {src}"]
+    return "\n".join(lines)
+
+
+def brief(ps):
+    head = ('Fix this AI slop pattern in the artifact. Find every instance of it, then apply the "Instead" guidance.'
+            if len(ps) == 1 else
+            f'Fix these {len(ps)} AI slop patterns in the artifact. For each one, find every instance, then apply its "Instead" guidance. Don\'t swap one listed pattern for another.')
+    body = "\n\n".join(
+        f"## {p['name']}\n- The tell: {p['tell']}\n- How to spot it: {p['spot']}\n- Instead: {p['instead']}" for p in ps)
+    return f"{head}\n\n{body}\n"
+
+
+def lexicon(group=None):
+    if not group:
+        with open(os.path.join(ROOT, "LEXICON.md"), encoding="utf-8") as f:
+            return f.read()
+    g = resolve_group(group)
+    parts = [f"# {g['name']}\n\n{g['blurb']}"]
+    parts += [entry_md(BY_ID[i]) for i in g["items"] if i in BY_ID]
+    return "\n\n".join(parts) + "\n"
+
+
+def list_text(ps):
+    if not ps:
+        return "No patterns match."
+    w = max(len(p["id"]) for p in ps)
+    return "\n".join(f"{p['id']:<{w}}  {p['name']}: {p['tell']}" for p in ps)
+
+
+def open_app(p=None):
+    if sys.platform == "darwin":
+        url = f"slopguide://pattern/{p['id']}" if p else "slopguide://"
+        try:
+            subprocess.run(["open", url], check=True, capture_output=True)
+            return f"Opened the Slop Field Guide{' at ' + p['name'] if p else ''}."
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            pass
+    index = pathlib.Path(ROOT) / "index.html"
+    file_url = index.as_uri() + (f"#{p['id']}" if p else "")
+    webbrowser.open(file_url)
+    return f"Opened {index}{' at ' + p['name'] if p else ''} in your browser."
+
+
+# ---------- MCP server (stdio, JSON-RPC 2.0) ----------
+
+INSTRUCTIONS = (
+    f"The Slop Field Guide is a lexicon of {len(PATTERNS)} patterns that make AI-made work (web pages, UI copy, "
+    "writing, slides, code, imagery) read as slop. Use it when reviewing an artifact for slop, or "
+    "before making one, to avoid the patterns. search_slop_patterns finds patterns by topic, "
+    "get_slop_pattern gives the full entry, get_slop_lexicon returns whole groups, and "
+    "slop_fix_brief turns pattern ids into a fix brief."
+)
+
+GROUP_ENUM = [g["id"] for g in GROUPS]
+
+TOOLS = [
+    {
+        "name": "search_slop_patterns",
+        "title": "Search slop patterns",
+        "description": "Find AI slop patterns by words, group or medium. With no arguments, lists all patterns. Returns id, name, group, media and the tell for each.",
+        "inputSchema": {"type": "object", "properties": {
+            "query": {"type": "string", "description": "Words that must all appear in the pattern, e.g. 'button arrow' or 'gradient'."},
+            "group": {"type": "string", "enum": GROUP_ENUM, "description": "Limit to one group."},
+            "medium": {"type": "string", "enum": MEDIA, "description": "Limit to patterns that apply to this medium."},
+        }},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+    },
+    {
+        "name": "get_slop_pattern",
+        "title": "Get a slop pattern",
+        "description": "The full entry for one or more patterns: the tell, how to spot it, why it reads as slop, what to do instead, and related patterns. Accepts ids or names.",
+        "inputSchema": {"type": "object", "properties": {
+            "ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Pattern ids (e.g. 'eyebrows') or names."},
+        }, "required": ["ids"]},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+    },
+    {
+        "name": "get_slop_lexicon",
+        "title": "Get the slop lexicon",
+        "description": "The whole lexicon as Markdown, or one group of it. Use before making an artifact to know what to avoid, or to review one thoroughly.",
+        "inputSchema": {"type": "object", "properties": {
+            "group": {"type": "string", "enum": GROUP_ENUM, "description": f"Return only this group. Omit for all {len(PATTERNS)} patterns."},
+        }},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+    },
+    {
+        "name": "slop_fix_brief",
+        "title": "Write a slop fix brief",
+        "description": "Turn the patterns found in an artifact into a fix brief: for each, the tell, how to spot it and what to do instead.",
+        "inputSchema": {"type": "object", "properties": {
+            "ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Pattern ids or names that were found."},
+        }, "required": ["ids"]},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+    },
+    {
+        "name": "open_in_slop_guide",
+        "title": "Show a pattern in the Slop Field Guide app",
+        "description": "Open the Slop Field Guide (Mac app if installed, otherwise browser) at a pattern, so the person can see its illustration. Only use when the person asks to see it.",
+        "inputSchema": {"type": "object", "properties": {
+            "id": {"type": "string", "description": "Pattern id or name. Omit to just open the app."},
+        }},
+        "annotations": {"readOnlyHint": False, "openWorldHint": False},
+    },
+]
+
+
+def call_tool(name, args):
+    if not isinstance(args, dict):
+        raise NotFound("Tool arguments must be a JSON object.")
+    if name == "search_slop_patterns":
+        ps = select(args.get("group"), args.get("medium"), args.get("query"))
+        return json.dumps({"count": len(ps), "patterns": [summary(p) for p in ps]}, ensure_ascii=False, indent=1)
+    if name == "get_slop_pattern":
+        ps = resolve_many(args.get("ids"), hint="mcp")
+        return "\n\n---\n\n".join(entry_md(p) for p in ps)
+    if name == "get_slop_lexicon":
+        return lexicon(args.get("group"))
+    if name == "slop_fix_brief":
+        return brief(resolve_many(args.get("ids"), hint="mcp"))
+    if name == "open_in_slop_guide":
+        return open_app(resolve(args["id"], hint="mcp") if args.get("id") else None)
+    raise NotFound(f"Unknown tool: {name}")
+
+
+def resources():
+    res = [{"uri": "slop://lexicon", "name": "lexicon", "title": "Slop lexicon (all patterns)", "mimeType": "text/markdown"}]
+    res += [{"uri": f"slop://pattern/{p['id']}", "name": p["id"], "title": p["name"], "description": p["tell"], "mimeType": "text/markdown"} for p in PATTERNS]
+    return res
+
+
+def read_resource(uri):
+    if uri == "slop://lexicon":
+        return lexicon()
+    if uri.startswith("slop://pattern/"):
+        return entry_md(resolve(uri.rsplit("/", 1)[1], hint="mcp"))
+    raise NotFound(f"Unknown resource: {uri}")
+
+
+def mcp():
+    def send(msg):
+        sys.stdout.write(json.dumps(msg, ensure_ascii=False) + "\n")
+        sys.stdout.flush()
+
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            msg = json.loads(line)
+        except json.JSONDecodeError:
+            send({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}})
+            continue
+        mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
+        if mid is None:  # notification
+            continue
+        try:
+            if method == "initialize":
+                result = {
+                    "protocolVersion": params.get("protocolVersion", "2025-06-18"),
+                    "capabilities": {"tools": {}, "resources": {}},
+                    "serverInfo": {"name": "slop-field-guide", "title": "Slop Field Guide", "version": VERSION},
+                    "instructions": INSTRUCTIONS,
+                }
+            elif method == "ping":
+                result = {}
+            elif method == "tools/list":
+                result = {"tools": TOOLS}
+            elif method == "tools/call":
+                try:
+                    text = call_tool(params.get("name"), params.get("arguments") or {})
+                    result = {"content": [{"type": "text", "text": text}]}
+                except NotFound as e:
+                    result = {"content": [{"type": "text", "text": str(e)}], "isError": True}
+            elif method == "resources/list":
+                result = {"resources": resources()}
+            elif method == "resources/read":
+                uri = params.get("uri", "")
+                result = {"contents": [{"uri": uri, "mimeType": "text/markdown", "text": read_resource(uri)}]}
+            elif method in ("prompts/list",):
+                result = {"prompts": []}
+            elif method == "resources/templates/list":
+                result = {"resourceTemplates": []}
+            else:
+                send({"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"Method not found: {method}"}})
+                continue
+            send({"jsonrpc": "2.0", "id": mid, "result": result})
+        except NotFound as e:
+            send({"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": str(e)}})
+        except Exception as e:  # keep the server alive
+            send({"jsonrpc": "2.0", "id": mid, "error": {"code": -32603, "message": f"Internal error: {e}"}})
+
+
+# ---------- CLI ----------
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        prog="slop",
+        description="The Slop Field Guide for agents and terminals.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("-v", "--version", action="version", version=VERSION)
+    sub = parser.add_subparsers(dest="cmd")
+
+    p_list = sub.add_parser("list", help="List patterns, one per line (id, name, tell)")
+    p_list.add_argument("-g", "--group", help="Filter by group id or name")
+    p_list.add_argument("-m", "--medium", help="Filter by medium (web, copy, writing, code, slides, imagery)")
+    p_list.add_argument("--json", action="store_true", dest="as_json", help="Output JSON")
+
+    p_groups = sub.add_parser("groups", help="List groups and what each covers")
+    p_groups.add_argument("--json", action="store_true", dest="as_json", help="Output JSON")
+
+    p_show = sub.add_parser("show", help="Show full entry for one or more patterns")
+    p_show.add_argument("patterns", nargs="+", metavar="ID|NAME", help="Pattern id or name")
+    p_show.add_argument("--json", action="store_true", dest="as_json", help="Output JSON")
+
+    p_search = sub.add_parser("search", help="Find patterns whose text mentions all given words")
+    p_search.add_argument("-g", "--group", help="Filter by group id or name")
+    p_search.add_argument("-m", "--medium", help="Filter by medium")
+    p_search.add_argument("--json", action="store_true", dest="as_json", help="Output JSON")
+    p_search.add_argument("words", nargs="*", metavar="WORD", help="Words that must all appear")
+
+    p_brief = sub.add_parser("brief", help="Generate a fix brief to hand to an agent")
+    p_brief.add_argument("patterns", nargs="+", metavar="ID|NAME", help="Pattern id or name")
+
+    p_lex = sub.add_parser("lexicon", help="Print the full lexicon (or one group) as Markdown")
+    p_lex.add_argument("-g", "--group", help="Limit to one group id or name")
+
+    p_open = sub.add_parser("open", help="Open the guide (Mac app or browser), optionally at a pattern")
+    p_open.add_argument("pattern", nargs="*", metavar="ID|NAME", help="Optional pattern id or name")
+
+    sub.add_parser("mcp", help="Run as an MCP server on stdio")
+    sub.add_parser("version", help="Print version")
+    sub.add_parser("help", help="Show this help message")
+    return parser
+
+
+def main(argv):
+    parser = build_parser()
+    if not argv:
+        parser.print_help()
+        return 0
+    args = parser.parse_args(argv)
+    if args.cmd == "help":
+        parser.print_help()
+        return 0
+
+    try:
+        if args.cmd == "mcp":
+            mcp()
+        elif args.cmd == "list":
+            ps = select(args.group, args.medium)
+            print(json.dumps([summary(p) for p in ps], indent=1, ensure_ascii=False) if args.as_json else list_text(ps))
+        elif args.cmd == "search":
+            ps = select(args.group, args.medium, " ".join(args.words))
+            print(json.dumps([summary(p) for p in ps], indent=1, ensure_ascii=False) if args.as_json else list_text(ps))
+        elif args.cmd == "groups":
+            if args.as_json:
+                print(json.dumps(GROUPS, indent=1, ensure_ascii=False))
+            else:
+                for g in GROUPS:
+                    print(f"{g['id']:<11} {g['name']} ({len(g['items'])}): {g['blurb']}")
+        elif args.cmd == "show":
+            ps = resolve_many(args.patterns)
+            print(json.dumps(ps, indent=1, ensure_ascii=False) if args.as_json else "\n\n---\n\n".join(entry_md(p) for p in ps))
+        elif args.cmd == "brief":
+            print(brief(resolve_many(args.patterns)), end="")
+        elif args.cmd == "lexicon":
+            print(lexicon(args.group), end="")
+        elif args.cmd == "open":
+            target = " ".join(args.pattern).strip()
+            print(open_app(resolve(target) if target else None))
+        elif args.cmd == "version":
+            print(VERSION)
+    except NotFound as e:
+        print(e, file=sys.stderr)
+        return 1
+    except BrokenPipeError:
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
