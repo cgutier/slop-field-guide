@@ -12,9 +12,29 @@ A visual reference and agent-ready lexicon of 46 patterns that make AI-generated
 
 Browse the live guide at https://cgutier.github.io/slop-field-guide/, or clone the repo and open `index.html` directly in your browser — no server or build step needed.
 
-### macOS app + CLI
+### Homebrew (macOS & Linux)
 
-Requires macOS 13+ with Xcode Command Line Tools (`xcode-select --install`) and Python 3:
+```bash
+brew install cgutier/tap/slop-field-guide
+```
+
+This installs the `slop` CLI and MCP server onto your `PATH`, and on macOS also compiles **Slop Field Guide.app** locally (requires Xcode Command Line Tools). To launch the Mac app from Spotlight or `slop open`:
+
+```bash
+mkdir -p ~/Applications
+ln -sf "$(brew --prefix slop-field-guide)/Slop Field Guide.app" ~/Applications/
+```
+
+Then open the guide from Spotlight, Launchpad, or a terminal:
+
+```bash
+slop open             # open the guide
+slop open eyebrows    # jump straight to a pattern
+```
+
+### From source
+
+**macOS app + CLI** (requires macOS 13+, Xcode Command Line Tools, and Python 3):
 
 ```bash
 git clone https://github.com/cgutier/slop-field-guide.git
@@ -24,16 +44,7 @@ cd slop-field-guide
 
 This regenerates `data.js` and `LEXICON.md`, compiles **Slop Field Guide.app**, installs it to `~/Applications`, and symlinks `bin/slop` to `~/.local/bin/slop`. Pass `--no-install` to build into `build/` only.
 
-Once installed, open **Slop Field Guide** from Spotlight, Launchpad, or a terminal:
-
-```bash
-slop open             # open the guide
-slop open eyebrows    # jump straight to a pattern
-```
-
-### CLI only (any OS with Python 3)
-
-Clone the repo and link `bin/slop` onto your `PATH` (or invoke `./bin/slop` directly):
+**CLI only** (any OS with Python 3):
 
 ```bash
 git clone https://github.com/cgutier/slop-field-guide.git
@@ -63,10 +74,10 @@ All agent interfaces read from the same `data/patterns.json` (zero external depe
 
 Run `slop mcp` (or `/path/to/bin/slop mcp`) as a stdio MCP server.
 
-For Claude Code:
+For Claude Code (if installed via Homebrew, or pass `/path/to/bin/slop` instead of `slop`):
 
 ```bash
-claude mcp add --scope user slop-field-guide -- /path/to/bin/slop mcp
+claude mcp add --scope user slop-field-guide -- slop mcp
 ```
 
 Tools exposed:
