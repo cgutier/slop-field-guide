@@ -4,6 +4,8 @@ A visual reference and agent-ready lexicon of 46 patterns that make AI-generated
 
 **Live web guide:** https://cgutier.github.io/slop-field-guide/
 
+![Slop Field Guide demo: toggling "Show the tell" to highlight AI slop patterns, inspecting "Do this instead" guidance in the detail view, marking spotted patterns, and copying a fix brief for an AI agent](assets/demo.gif)
+
 ## Quick start
 
 ### Browser (any OS, no build required)
