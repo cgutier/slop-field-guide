@@ -48,7 +48,7 @@ Make sure `~/.local/bin` is on your `PATH` (for example, `export PATH="$HOME/.lo
 
 Every pattern includes a hand-built HTML/CSS illustration (`specimens/`) that isolates just that pattern against neutral placeholder context. Hover any illustration, or press `T` (**Show the tell**), to highlight what to look for.
 
-- **Groups:** Type, Labels & ornaments, Boxes/lines/density, Color/light/texture, Motion, Voice & claims, Interface copy.
+- **Groups:** Type, Labels & ornaments, Boxes, lines & density, Color, light & texture, Motion, Voice & claims, Interface copy.
 - **Working on:** Filter by medium (web design, UI copy, writing, code, slides & docs, imagery).
 - **Search:** Press `/` (or `⌘F` in the Mac app) to search, `Esc` to clear.
 - **Detail view:** Click any card for the tell, how to spot it, why it reads as slop, and what to do instead. Use `←` `→` to step through patterns, `T` to show the tell, `S` to mark as spotted, and `C` to copy a fix note for an agent.
@@ -109,10 +109,11 @@ Add `--json` to `list`, `search`, `groups`, and `show` for structured output.
 
 ## Editing patterns
 
-Edit `data/patterns.json`, then regenerate the derived files:
+Edit `data/patterns.json`, then regenerate the derived files and run the test suite:
 
 ```bash
 python3 tools/build.py
+python3 tools/test.py
 ```
 
 The CLI and MCP server read `data/patterns.json` directly (with `LEXICON.md` for full-lexicon output); re-run `./mac/build.sh` if you also want to update the installed macOS app.

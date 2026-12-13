@@ -12,7 +12,7 @@
   slop version                       print version (-v / --version)
 
 Add --json to list, groups, show and search for machine-readable output.
-Data: data/patterns.json next to this script.
+Data: data/patterns.json in the project root.
 """
 import argparse
 import json
@@ -295,8 +295,12 @@ def resources():
 def read_resource(uri):
     if uri == "slop://lexicon":
         return lexicon()
-    if uri.startswith("slop://pattern/"):
-        return entry_md(resolve(uri.rsplit("/", 1)[1], hint="mcp"))
+    prefix = "slop://pattern/"
+    if isinstance(uri, str) and uri.startswith(prefix):
+        pid = uri[len(prefix):]
+        if "/" in pid:
+            raise NotFound(f"Unknown resource: {uri}")
+        return entry_md(resolve(pid, hint="mcp"))
     raise NotFound(f"Unknown resource: {uri}")
 
 
@@ -314,8 +318,19 @@ def mcp():
         except json.JSONDecodeError:
             send({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}})
             continue
-        mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
+        if not isinstance(msg, dict):
+            send({"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}})
+            continue
+        mid, method = msg.get("id"), msg.get("method")
         if mid is None:  # notification
+            continue
+        raw_params = msg.get("params")
+        if raw_params is None:
+            params = {}
+        elif isinstance(raw_params, dict):
+            params = raw_params
+        else:
+            send({"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": "Invalid params"}})
             continue
         try:
             if method == "initialize":
@@ -331,7 +346,9 @@ def mcp():
                 result = {"tools": TOOLS}
             elif method == "tools/call":
                 try:
-                    text = call_tool(params.get("name"), params.get("arguments") or {})
+                    raw_args = params.get("arguments")
+                    args = {} if raw_args is None else raw_args
+                    text = call_tool(params.get("name"), args)
                     result = {"content": [{"type": "text", "text": text}]}
                 except NotFound as e:
                     result = {"content": [{"type": "text", "text": str(e)}], "isError": True}
